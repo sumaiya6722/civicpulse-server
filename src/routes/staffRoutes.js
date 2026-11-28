@@ -1,15 +1,19 @@
 
 import express from "express";
 
+
 import {
-  createStaffAccount, createStaffAccount,
+  createStaffAccount,
   getAllStaff,
-  updateStaffAccount
+  updateStaffAccount,
+  deactivateStaffAccount,
+  reactivateStaffAccount,
 } from "../controllers/staffController.js";
+
 
 import { requireAuth } from "../middleware/requireAuth.js";
 import { authorizeRoles } from "../middleware/authorizeRoles.js";
-import { deactivateStaffAccount, reactivateStaffAccount } from "../controllers/staffController.js";
+// import { deactivateStaffAccount, reactivateStaffAccount } from "../controllers/staffController.js";
 
 const router = express.Router();
 
