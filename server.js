@@ -35,7 +35,10 @@ const startServer = async () => {
     // 3. Configure CORS
     app.use(
       cors({
-        origin: "http://localhost:3000",
+        origin: [
+          "http://localhost:3000",
+          "https://civicpulse-client-five.vercel.app",
+        ],
         credentials: true,
       })
     );
