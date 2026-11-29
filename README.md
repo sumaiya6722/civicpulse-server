@@ -71,7 +71,7 @@ Resolved
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_BACKEND_REPOSITORY_URL
+git clone https://github.com/sumaiya6722/civicpulse-server
 cd civicpulse-server
 ```
 
@@ -138,7 +138,7 @@ http://localhost:5000
 
 ## Frontend Repository
 
-YOUR_FRONTEND_REPOSITORY_URL
+[Civicpulse-client](https://github.com/sumaiya6722/civicpulse-client)
 
 ## Developer
 
