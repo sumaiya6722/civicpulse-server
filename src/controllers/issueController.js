@@ -392,9 +392,43 @@ export const updateIssueStatus = async (req, res) => {
       });
     }
 
+
+    // Maintenance staff can only update issues assigned to their team.
+    if (req.user.accountType === "maintenance") {
+      if (String(issue.assignedTeam) !== String(req.user.team)) {
+        return res.status(403).json({
+          success: false,
+          message: "You can only update issues assigned to your team.",
+        });
+      }
+
+      // Maintenance staff can only start or resolve work.
+      if (!["in_progress", "resolved"].includes(status)) {
+        return res.status(403).json({
+          success: false,
+          message: "You are not allowed to set this status.",
+        });
+      }
+
+      if (status === "in_progress" && issue.status !== "assigned") {
+        return res.status(400).json({
+          success: false,
+          message: "Only assigned issues can be started.",
+        });
+      }
+
+      if (status === "resolved" && issue.status !== "in_progress") {
+        return res.status(400).json({
+          success: false,
+          message: "Only issues in progress can be resolved.",
+        });
+      }
+    }
+
     const previousStatus = issue.status;
 
     issue.status = status;
+
 
     if (status === "in_progress" && !issue.startedAt) {
       issue.startedAt = new Date();
